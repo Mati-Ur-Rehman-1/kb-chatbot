@@ -11,6 +11,6 @@ urlpatterns = [
     path('auth/change-password/', views.change_password),
     path('company/settings/', views.company_settings),
     path('company/revoke-api-key/', views.revoke_api_key),
-    path('superadmin/companies/', views.admin_companies),
-    path('superadmin/toggle-approval/', views.toggle_approval),
+    path('admin/companies/', views.admin_companies),
+    path('admin/toggle-approval/', views.toggle_approval),
 ]
