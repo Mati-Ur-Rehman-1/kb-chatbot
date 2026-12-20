@@ -19,8 +19,9 @@ def widget_js(request, api_key):
 
     script = TEMPLATE_PATH.read_text(encoding="utf-8")
     script = script.replace("__API_KEY__", json.dumps(api_key))
-    script = script.replace("__CHAT_URL__", json.dumps(request.build_absolute_uri("/chat/")))
-    script = script.replace("__HISTORY_URL__", json.dumps(request.build_absolute_uri("/conversation-history/")))
+    base_url = settings.PUBLIC_BASE_URL or request.build_absolute_uri("/").rstrip("/")
+    script = script.replace("__CHAT_URL__", json.dumps(f"{base_url}/chat/"))
+    script = script.replace("__HISTORY_URL__", json.dumps(f"{base_url}/conversation-history/"))
     script = script.replace("__COLOR__", company.color)
 
     response = HttpResponse(script, content_type="application/javascript; charset=utf-8")
