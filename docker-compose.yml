@@ -12,6 +12,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+    restart: unless-stopped
 
   redis:
     image: redis:7-alpine
@@ -22,6 +23,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+    restart: unless-stopped
 
   ollama:
     image: ollama/ollama:latest
@@ -29,6 +31,7 @@ services:
       - ollamadata:/root/.ollama
     ports:
       - "11434:11434"
+    restart: unless-stopped
 
   ollama-init:
     image: ollama/ollama:latest
@@ -86,7 +89,6 @@ services:
       CELERY_RESULT_BACKEND: redis://redis:6379/0
       OLLAMA_HOST: http://ollama:11434
       ALLOWED_HOSTS: localhost,127.0.0.1,web,celery,*
-      
     volumes:
       - media:/app/media
     depends_on:
