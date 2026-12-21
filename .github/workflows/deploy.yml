@@ -29,4 +29,3 @@ jobs:
           script: |
             cd ~/kb-chatbot
             git pull
-            docker compose up -d --build
